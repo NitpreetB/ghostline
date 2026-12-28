@@ -17,7 +17,16 @@ bash install-app.sh
 ```
 
 This installs bash 5 and Node with Homebrew if you don't have them, builds `Ghostline.app` on your
-Mac, and puts it in Applications. Run it again after changing the code.
+Mac, and puts it in Applications.
+
+## Update
+
+```
+bash update.sh
+```
+
+This pulls the latest code from GitHub and reinstalls only what changed. Your learned history is kept.
+To try your own edits without pulling, run `bash update.sh --no-pull`.
 
 | Shortcut | What it does |
 |---|---|
