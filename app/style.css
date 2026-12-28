@@ -1,0 +1,23 @@
+:root { --bg: #15171c; --bar: #0e1014; --text: #d8dbe2; --dim: #8a909c; --line: #262a33; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text);
+  font: 12px -apple-system, system-ui, sans-serif; user-select: none; }
+header { display: flex; flex: none; height: 38px; padding: 0 8px 0 84px; background: var(--bar);
+  border-bottom: 1px solid var(--line); -webkit-app-region: drag; }
+#tabs { display: flex; min-width: 0; }
+.tab { display: flex; align-items: center; flex: 0 1 auto; width: 180px; min-width: 60px; border-right: 1px solid var(--line);
+  color: var(--dim); -webkit-app-region: no-drag; }
+.tab[aria-selected="true"] { background: var(--bg); color: var(--text); height: 38px; }
+button { border: 0; background: none; color: inherit; font: inherit; }
+button:focus-visible { outline: 2px solid #7f9cf5; outline-offset: -2px; }
+.name { flex: 1; min-width: 0; height: 100%; padding: 0 0 0 12px; overflow: hidden; text-align: left;
+  text-overflow: ellipsis; white-space: nowrap; }
+.x { width: 24px; height: 24px; margin-right: 4px; border-radius: 4px; opacity: 0; }
+.tab:hover .x, .x:focus-visible { opacity: 1; }
+.x:hover, #add:hover { background: var(--line); color: var(--text); }
+#add { align-self: center; width: 28px; height: 28px; margin-left: 4px; border-radius: 4px; color: var(--dim);
+  font-size: 17px; -webkit-app-region: no-drag; }
+#screens { position: relative; flex: 1; min-height: 0; }
+.screen { position: absolute; inset: 8px 4px 6px 12px; visibility: hidden; }
+.screen.on { visibility: visible; }
