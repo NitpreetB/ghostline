@@ -2,6 +2,8 @@
 # Builds Ghostline.app on this Mac and puts it in Applications. Safe to run again to update.
 set -euo pipefail
 cd "$(dirname "$0")"
+. ./installed.sh
+CODE=$(fingerprint app)
 
 [ "$(uname)" = Darwin ] || { echo "This script is for macOS."; exit 1; }
 eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv 2>/dev/null || true)"
@@ -33,6 +35,7 @@ DEST=/Applications
 rm -rf "$DEST/Ghostline.app"
 ditto "$APP" "$DEST/Ghostline.app"
 touch "$DEST/Ghostline.app"  # so Finder and the Dock pick up a new icon
+record app "$CODE"
 echo
 echo "Done. Ghostline is in $DEST. Opening it now."
 open "$DEST/Ghostline.app"

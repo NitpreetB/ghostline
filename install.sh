@@ -2,6 +2,8 @@
 # Installs Ghostline for the current user. Safe to run again to update.
 set -eu
 cd "$(dirname "$0")"
+. ./installed.sh
+CODE=$(fingerprint shell)
 
 BASH5=""
 for b in /opt/homebrew/bin/bash /usr/local/bin/bash "$(command -v bash || true)"; do
@@ -50,5 +52,6 @@ fi
 
 "$GL" import
 "$GL" restart
+record shell "$CODE"
 echo
 echo "Done. Try it now by running:  $BASH5"

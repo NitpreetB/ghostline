@@ -5,15 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-STAMPS="${XDG_DATA_HOME:-$HOME/.local/share}/ghostline"
-
-# A fingerprint of the files given, so edits that aren't committed count too.
-fingerprint() {
-  find "$@" \( -name node_modules -o -name dist -o -name __pycache__ \) -prune \
-    -o -type f ! -name .DS_Store -print | LC_ALL=C sort | tr '\n' '\0' | xargs -0 shasum | shasum | cut -d' ' -f1
-}
-
-changed() { [ "$(cat "$STAMPS/$1" 2>/dev/null || true)" != "$2" ]; }
+. ./installed.sh
 
 # Bash reads a script as it runs, so everything is in a function in case the pull changes this file.
 main() {
@@ -31,21 +23,14 @@ main() {
     *) echo "Usage: bash update.sh [--no-pull]"; exit 2 ;;
   esac
 
-  local shell_now app_now
-  shell_now=$(fingerprint ghostline pyproject.toml install.sh)
-  app_now=$(fingerprint app install-app.sh)
-
   local has_app=""
   if [ -d /Applications/Ghostline.app ] || [ -d "$HOME/Applications/Ghostline.app" ]; then has_app=1; fi
 
-  if [ -n "$has_app" ] && changed installed-app "$app_now"; then
+  if [ -n "$has_app" ] && changed app; then
     bash ./install-app.sh  # also runs install.sh
-    echo "$shell_now" > "$STAMPS/installed-shell"
-    echo "$app_now" > "$STAMPS/installed-app"
     echo "Updated the app. If Ghostline was already open, quit it (Cmd-Q) and open it again."
-  elif changed installed-shell "$shell_now"; then
+  elif changed shell; then
     sh ./install.sh
-    echo "$shell_now" > "$STAMPS/installed-shell"
     echo "Updated the suggestions. Open a new tab to use them."
   else
     echo "Everything is already installed and up to date."
